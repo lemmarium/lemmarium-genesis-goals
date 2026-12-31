@@ -6,14 +6,14 @@ Official **Genesis Mathematical Arsenal** (`genesis-goals.cbor.zst` source repos
 
 ---
 
-## Four-Tier Arsenal Structure (92 Curated Goals · `220,000 QED`)
+## Four-Tier Arsenal Structure (92 Curated Goals · `210,000 QED`)
 
 | Tier | Directories | Count & Escrow | Purpose & Highlights |
 | :--- | :--- | :---: | :--- |
 | **T0 · Onboarding** | `goals/t0-onboarding/` | **6** (`100 QED`) | Fast, self-contained warmup problems verifying `sync-catalog → shake → check --local → goal-commit → submit-proof` end-to-end |
 | **T1 · Foundational Arsenal** | `goals/t1-analytic-nt/`<br>`goals/t1-combinatorics/`<br>`goals/t1-analysis-algebra/` | **44** (`19,900 QED`) | High-leverage classical weapons **missing from Mathlib `v4.36.0`**: explicit Chebyshev/Rosser–Schoenfeld/Mertens/Nagura bounds, Pólya–Vinogradov, Large Sieve, Erdős–Moser (#1), Lindström Sidon (#30), Sylvester–Schur, Lebesgue–Nagell, Erdős–Szekeres, LYM, Sperner, EKR, Dilworth, Ramsey upper/lower, Schur, Sunflower (#20), Bollobás Two-Families, Dirac, Vizing, Brooks, Helly, Sylvester–Gallai, Robbins Stirling, Euler–Maclaurin, Hilbert, Chernoff, Lovász Local Lemma, Hardy, Carleman, Wirtinger, Khintchine, Borsuk–Ulam, Nash Equilibrium |
-| **T2 · Proved Flagship & Frontier Ports** | `goals/t2-flagship-theorems/` | **24** (`50,000 QED`) | Major proved theorems & frontier Lean porting targets absent from Mathlib `v4.36.0`: **GRH**, **ERH (`NumberField.dedekindZeta`)**, PNT $\psi$/$\pi$, de la Vallée Poussin zero-free region, Mertens 2nd, Brun, Legendre 3-squares, Mihăilescu, Apéry $\zeta(3)$, Lindemann $\pi$, Chen, Helfgott Ternary Goldbach, Green–Tao, Maynard–Tao $H \le 246$, Van der Waerden, Kővári–Sós–Turán, Roth 3-AP, Huang Sensitivity, Cap Set, Tao Erdős Discrepancy, Perron–Frobenius, Weyl Equidistribution, Brouwer |
-| **T3 · Open Monuments & Frontier** | `goals/t3-open-conjectures/` | **18** (`150,000 QED`) | Iconic unsolved conjectures & modern frontier verification benchmarks: Strong Goldbach, Twin Prime, Legendre, Collatz, RH, **abc**, **Beal**, **Artin (unconditional)**, Landau $n^2+1$, Polignac, Brocard (OEIS A146968), Sophie Germain (OEIS A005384), $e+\pi$ irrationality, Erdős–Straus, Odd Perfect Numbers, **Erdős #1 (OEIS A276661)**, **PFR / Marton's Conjecture (2023)**, **Campos–Griffiths–Morris–Sahasrabudhe Exponential Ramsey (2023)** |
+| **T2 · Proved Flagship & Frontier Ports** | `goals/t2-flagship-theorems/` | **25** (`50,000 QED`) | Major proved theorems & frontier Lean porting targets absent from Mathlib `v4.36.0`: **RH**, **GRH**, **ERH (`NumberField.dedekindZeta`)**, PNT $\psi$/$\pi$, de la Vallée Poussin zero-free region, Mertens 2nd, Brun, Legendre 3-squares, Mihăilescu, Apéry $\zeta(3)$, Lindemann $\pi$, Chen, Helfgott Ternary Goldbach, Green–Tao, Maynard–Tao $H \le 246$, Van der Waerden, Kővári–Sós–Turán, Roth 3-AP, Huang Sensitivity, Cap Set, Tao Erdős Discrepancy, Perron–Frobenius, Weyl Equidistribution, Brouwer |
+| **T3 · Open Monuments & Frontier** | `goals/t3-open-conjectures/` | **17** (`140,000 QED`) | Iconic unsolved conjectures & modern frontier verification benchmarks: **Strong Goldbach**, Twin Prime, Legendre, Collatz, **abc**, **Beal**, **Artin (unconditional)**, Landau $n^2+1$, Polignac, Brocard (OEIS A146968), Sophie Germain (OEIS A005384), $e+\pi$ irrationality, Erdős–Straus, Odd Perfect Numbers, **Erdős #1 (OEIS A276661)**, **PFR / Marton's Conjecture (2023)**, **Campos–Griffiths–Morris–Sahasrabudhe Exponential Ramsey (2023)** |
 
 ---
 

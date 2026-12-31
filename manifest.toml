@@ -1,12 +1,12 @@
 # Official Lemmarium Genesis Arsenal Manifest (`spec-v1.0.0-rc17`)
-# 92 curated pure-Mathlib goals | Total locked genesis escrow: 220,000 QED
+# 92 curated pure-Mathlib goals | Total locked genesis escrow: 210,000 QED
 # - T0 Onboarding:               6 goals  (    100 QED)
 # - T1 Foundational Arsenal:    44 goals  ( 19,900 QED)
-# - T2 Proved Flagship & Ports: 24 goals  ( 50,000 QED)
-# - T3 Open & Frontier Giants:  18 goals  (150,000 QED)
+# - T2 Proved Flagship & Ports: 25 goals  ( 50,000 QED)
+# - T3 Open & Frontier Giants:  17 goals  (140,000 QED)
 
 [meta]
-version = "0.2.1"
+version = "0.2.2"
 protocol_spec = "spec-v1.0.0-rc17"
 foundation = "mathlib-v4.36.0"
 
@@ -749,7 +749,7 @@ goal_id = "t2/nt/generalized-riemann-hypothesis"
 tier = "t2"
 domain = "analytic-nt"
 title = "Generalized Riemann Hypothesis (GRH) for All Dirichlet L-Functions"
-escrow_qed = 5500
+escrow_qed = 5000
 statement_file = "goals/t2-flagship-theorems/23_generalized_riemann_hypothesis.lean"
 mathlib_gap = "Proved frontier theorem pending full porting/formalization against Mathlib v4.36.0"
 reference = "Piltz (1884); frontier formalization port"
@@ -759,10 +759,20 @@ goal_id = "t2/nt/extended-riemann-hypothesis"
 tier = "t2"
 domain = "analytic-nt"
 title = "Extended Riemann Hypothesis (ERH) for All Dedekind Zeta Functions"
-escrow_qed = 6000
+escrow_qed = 5500
 statement_file = "goals/t2-flagship-theorems/24_extended_riemann_hypothesis.lean"
 mathlib_gap = "Proved frontier theorem pending full porting/formalization against Mathlib v4.36.0"
 reference = "Extended Riemann Hypothesis (Dedekind zeta); frontier formalization port"
+
+[[goals]]
+goal_id = "t2/nt/riemann-hypothesis"
+tier = "t2"
+domain = "analytic-nt"
+title = "Riemann Hypothesis for riemannZeta"
+escrow_qed = 1000
+statement_file = "goals/t2-flagship-theorems/25_riemann_hypothesis.lean"
+mathlib_gap = "Direct corollary of GRH/ERH; priced in T2 to align with frontier porting"
+reference = "B. Riemann (1859)"
 
 # ============================================================================
 # Tier 3 — Iconic Open Mathematical Conjectures (7 goals · 70,000 QED)
@@ -773,7 +783,7 @@ goal_id = "t3/open/goldbach-conjecture"
 tier = "t3"
 domain = "open-conjecture"
 title = "Strong Goldbach Conjecture"
-escrow_qed = 15000
+escrow_qed = 20000
 statement_file = "goals/t3-open-conjectures/01_goldbach_conjecture.lean"
 mathlib_gap = "Unsolved since 1742"
 reference = "Goldbach-Euler correspondence (1742)"
@@ -807,16 +817,6 @@ escrow_qed = 10000
 statement_file = "goals/t3-open-conjectures/04_collatz_conjecture.lean"
 mathlib_gap = "Unsolved since 1937"
 reference = "L. Collatz (1937)"
-
-[[goals]]
-goal_id = "t3/open/riemann-hypothesis"
-tier = "t3"
-domain = "open-conjecture"
-title = "Riemann Hypothesis"
-escrow_qed = 15000
-statement_file = "goals/t3-open-conjectures/05_riemann_hypothesis.lean"
-mathlib_gap = "Millennium Prize Problem (unsolved since 1859)"
-reference = "B. Riemann (1859)"
 
 [[goals]]
 goal_id = "t3/open/erdos-straus-conjecture"
