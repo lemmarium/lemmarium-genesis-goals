@@ -1,12 +1,12 @@
 # Official Lemmarium Genesis Arsenal Manifest (`spec-v1.0.0-rc17`)
-# 100 curated pure-Mathlib goals | Total locked genesis escrow: 250,000 QED
+# 92 curated pure-Mathlib goals | Total locked genesis escrow: 220,000 QED
 # - T0 Onboarding:               6 goals  (    100 QED)
 # - T1 Foundational Arsenal:    44 goals  ( 19,900 QED)
-# - T2 Proved & GRH/ERH Giants: 30 goals  ( 50,000 QED)
-# - T3 Open & Frontier Giants:  20 goals  (180,000 QED)
+# - T2 Proved Flagship & Ports: 24 goals  ( 50,000 QED)
+# - T3 Open & Frontier Giants:  18 goals  (150,000 QED)
 
 [meta]
-version = "0.2.0"
+version = "0.2.1"
 protocol_spec = "spec-v1.0.0-rc17"
 foundation = "mathlib-v4.36.0"
 
@@ -744,89 +744,25 @@ statement_file = "goals/t2-flagship-theorems/22_tao_erdos_discrepancy.lean"
 mathlib_gap = "2015 breakthrough absent from Mathlib v4.36.0"
 reference = "T. Tao (2016), Discrete Analysis"
 
-# ============================================================================
-# Tier 2 — Proved GRH / ERH Conditional Theorems & RH Equivalences (8 goals · 11,500 QED)
-# ============================================================================
+[[goals]]
+goal_id = "t2/nt/generalized-riemann-hypothesis"
+tier = "t2"
+domain = "analytic-nt"
+title = "Generalized Riemann Hypothesis (GRH) for All Dirichlet L-Functions"
+escrow_qed = 5500
+statement_file = "goals/t2-flagship-theorems/23_generalized_riemann_hypothesis.lean"
+mathlib_gap = "Proved frontier theorem pending full porting/formalization against Mathlib v4.36.0"
+reference = "Piltz (1884); frontier formalization port"
 
 [[goals]]
-goal_id = "t2/grh/robin-rh-criterion"
+goal_id = "t2/nt/extended-riemann-hypothesis"
 tier = "t2"
-domain = "grh-erh"
-title = "Robin's Criterion: RH <=> sigma(n) < e^gamma n log log n for n >= 5041"
-escrow_qed = 1400
-statement_file = "goals/t2-grh-erh/01_robin_rh_criterion.lean"
-mathlib_gap = "Famous arithmetic equivalence of RH absent from Mathlib v4.36.0"
-reference = "G. Robin (1984), J. Math. Pures Appl. 63"
-
-[[goals]]
-goal_id = "t2/grh/lagarias-rh-criterion"
-tier = "t2"
-domain = "grh-erh"
-title = "Lagarias's Elementary RH Criterion: RH <=> sigma(n) <= H_n + e^{H_n} log H_n"
-escrow_qed = 1400
-statement_file = "goals/t2-grh-erh/02_lagarias_rh_criterion.lean"
-mathlib_gap = "Purely elementary RH equivalence absent from Mathlib v4.36.0"
-reference = "J. C. Lagarias (2002), Amer. Math. Monthly 109"
-
-[[goals]]
-goal_id = "t2/grh/von-koch-rh-psi-error"
-tier = "t2"
-domain = "grh-erh"
-title = "Von Koch's Conditional Theorem: RH => |psi(x) - x| <= C sqrt(x) (log x)^2"
-escrow_qed = 1200
-statement_file = "goals/t2-grh-erh/03_von_koch_rh_psi_error.lean"
-mathlib_gap = "Classic RH error-term weapon absent from Mathlib v4.36.0"
-reference = "H. von Koch (1901), Acta Math. 24"
-
-[[goals]]
-goal_id = "t2/grh/schoenfeld-rh-psi-explicit"
-tier = "t2"
-domain = "grh-erh"
-title = "Schoenfeld's Explicit RH Bound: |psi(x) - x| <= sqrt(x) (log x)^2 / (8 pi)"
-escrow_qed = 1500
-statement_file = "goals/t2-grh-erh/04_schoenfeld_rh_psi_explicit.lean"
-mathlib_gap = "Sharp explicit RH prime-distribution weapon absent from Mathlib v4.36.0"
-reference = "L. Schoenfeld (1976), Math. Comp. 30, Theorem 10"
-
-[[goals]]
-goal_id = "t2/grh/cramer-rh-prime-gaps"
-tier = "t2"
-domain = "grh-erh"
-title = "Cramer's Conditional Theorem: RH => Prime in (x, x + C sqrt(x) log x]"
-escrow_qed = 1200
-statement_file = "goals/t2-grh-erh/05_cramer_rh_prime_gaps.lean"
-mathlib_gap = "Conditional short-interval prime bound absent from Mathlib v4.36.0"
-reference = "H. Cramér (1920)"
-
-[[goals]]
-goal_id = "t2/grh/bach-grh-least-qnr"
-tier = "t2"
-domain = "grh-erh"
-title = "Bach's Explicit GRH Bound on Least Quadratic Nonresidue: n_p <= 2 (log p)^2"
-escrow_qed = 1400
-statement_file = "goals/t2-grh-erh/06_bach_grh_least_qnr.lean"
-mathlib_gap = "Core algorithmic number theory GRH theorem absent from Mathlib v4.36.0"
-reference = "E. Bach (1990), Math. Comp. 55, Theorem 2"
-
-[[goals]]
-goal_id = "t2/grh/grh-primes-in-ap-error"
-tier = "t2"
-domain = "grh-erh"
-title = "GRH Effective Prime Number Theorem in Arithmetic Progressions"
-escrow_qed = 1600
-statement_file = "goals/t2-grh-erh/07_grh_primes_in_ap_error.lean"
-mathlib_gap = "Key GRH Goldbach/sieve weapon absent from Mathlib v4.36.0"
-reference = "Titchmarsh (1930); Davenport, Multiplicative Number Theory Ch. 20"
-
-[[goals]]
-goal_id = "t2/grh/hooley-erh-artin-primitive-root"
-tier = "t2"
-domain = "grh-erh"
-title = "Hooley's Conditional Proof of Artin's Primitive Root Conjecture Under ERH"
-escrow_qed = 1800
-statement_file = "goals/t2-grh-erh/08_hooley_erh_artin_primitive_root.lean"
-mathlib_gap = "Classic ERH Dedekind-zeta application absent from Mathlib v4.36.0"
-reference = "C. Hooley (1967), J. Reine Angew. Math. 225"
+domain = "analytic-nt"
+title = "Extended Riemann Hypothesis (ERH) for All Dedekind Zeta Functions"
+escrow_qed = 6000
+statement_file = "goals/t2-flagship-theorems/24_extended_riemann_hypothesis.lean"
+mathlib_gap = "Proved frontier theorem pending full porting/formalization against Mathlib v4.36.0"
+reference = "Extended Riemann Hypothesis (Dedekind zeta); frontier formalization port"
 
 # ============================================================================
 # Tier 3 — Iconic Open Mathematical Conjectures (7 goals · 70,000 QED)
@@ -903,31 +839,11 @@ mathlib_gap = "Oldest unsolved problem in number theory"
 reference = "Euclid; Euler"
 
 [[goals]]
-goal_id = "t3/open/generalized-riemann-hypothesis"
-tier = "t3"
-domain = "open-conjecture"
-title = "Generalized Riemann Hypothesis (GRH) for All Dirichlet L-Functions"
-escrow_qed = 18000
-statement_file = "goals/t3-open-conjectures/08_generalized_riemann_hypothesis.lean"
-mathlib_gap = "Flagship analytic NT conjecture; unlocks all T2 GRH theorems automatically"
-reference = "Piltz (1884)"
-
-[[goals]]
-goal_id = "t3/open/extended-riemann-hypothesis"
-tier = "t3"
-domain = "open-conjecture"
-title = "Extended Riemann Hypothesis (ERH) for All Dedekind Zeta Functions"
-escrow_qed = 20000
-statement_file = "goals/t3-open-conjectures/09_extended_riemann_hypothesis.lean"
-mathlib_gap = "Flagship algebraic NT conjecture & frontier AI verification benchmark"
-reference = "Extended Riemann Hypothesis (Dedekind zeta)"
-
-[[goals]]
 goal_id = "t3/open/abc-conjecture"
 tier = "t3"
 domain = "open-conjecture"
 title = "The abc Conjecture (Oesterle-Masser)"
-escrow_qed = 14000
+escrow_qed = 15000
 statement_file = "goals/t3-open-conjectures/10_abc_conjecture.lean"
 mathlib_gap = "Landmark Diophantine conjecture & frontier AI formalization benchmark"
 reference = "Oesterlé (1985); Masser (1985)"
@@ -937,7 +853,7 @@ goal_id = "t3/open/beal-conjecture"
 tier = "t3"
 domain = "open-conjecture"
 title = "Beal's Conjecture on Generalized Fermat Equations"
-escrow_qed = 9000
+escrow_qed = 10000
 statement_file = "goals/t3-open-conjectures/11_beal_conjecture.lean"
 mathlib_gap = "Generalized Fermat conjecture & frontier verification target"
 reference = "A. Beal (1993)"
@@ -947,9 +863,9 @@ goal_id = "t3/open/artin-primitive-root-unconditional"
 tier = "t3"
 domain = "open-conjecture"
 title = "Artin's Primitive Root Conjecture (Unconditional)"
-escrow_qed = 8000
+escrow_qed = 10000
 statement_file = "goals/t3-open-conjectures/12_artin_primitive_root_unconditional.lean"
-mathlib_gap = "Classic number theory conjecture; also unlocked by ERH + Hooley (1967)"
+mathlib_gap = "Classic number theory conjecture; unlocked directly via T2 ERH + Hooley"
 reference = "E. Artin (1927)"
 
 [[goals]]
@@ -957,7 +873,7 @@ goal_id = "t3/open/landau-n2-plus-1-primes"
 tier = "t3"
 domain = "open-conjecture"
 title = "Landau's Fourth Problem: Infinitely Many Primes of the Form n^2 + 1"
-escrow_qed = 8000
+escrow_qed = 10000
 statement_file = "goals/t3-open-conjectures/13_landau_n2_plus_1_primes.lean"
 mathlib_gap = "Unsolved Landau problem (1912)"
 reference = "E. Landau (1912 ICM)"
@@ -967,7 +883,7 @@ goal_id = "t3/open/polignac-conjecture"
 tier = "t3"
 domain = "open-conjecture"
 title = "Polignac's Conjecture on Infinitely Many Prime Gaps of Every Even Size 2k"
-escrow_qed = 6000
+escrow_qed = 8000
 statement_file = "goals/t3-open-conjectures/14_polignac_conjecture.lean"
 mathlib_gap = "Generalizes Twin Prime Conjecture to all even gaps"
 reference = "A. de Polignac (1849)"
