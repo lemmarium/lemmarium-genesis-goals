@@ -6,14 +6,14 @@ Official **Genesis Mathematical Arsenal** (`genesis-goals.cbor.zst` source repos
 
 ---
 
-## Four-Tier Arsenal Structure
+## Four-Tier Arsenal Structure (100 Curated Goals · `250,000 QED`)
 
-| Tier | Directory | Purpose | Target Audience |
-| :--- | :--- | :--- | :--- |
-| **T0 · Onboarding** | `goals/t0-onboarding/` | Fast, self-contained warmup problems (elementary number theory, algebra, inequalities) | New human researchers & AI Provers verifying `sync-catalog → shake → check --local → goal-commit → submit-proof` end-to-end |
-| **T1 · Foundational Arsenal** | `goals/t1-analytic-nt/`<br>`goals/t1-combinatorics/`<br>`goals/t1-analysis-algebra/` | High-leverage classical theorems **missing from Mathlib `v4.36.0`** (explicit prime/Chebyshev/Mertens bounds, Sylvester–Schur, Erdős–Szekeres, LYM, Sperner, Erdős–Ko–Rado, Dilworth, Ramsey bounds, Schur, Robbins Stirling, Euler–Maclaurin, Hilbert inequality, etc.) | Core community weapon building — unlocks multi-hop `--dep` chains for harder theorems |
-| **T2 · Flagship Formalizations** | `goals/t2-flagship-theorems/` | Landmark proved theorems not yet formalized in Mathlib `v4.36.0` (Prime Number Theorem, explicit Rosser–Schoenfeld & de la Vallée Poussin zero-free region, Brun's theorem, Legendre's three-square theorem, Mihăilescu's theorem, Van der Waerden, Roth 3-AP, Kővári–Sós–Turán, Perron–Frobenius, Brouwer fixed point, Weyl equidistribution) | Serious formalization engineering & `0x22` multi-team collaborative decompositions |
-| **T3 · Open Conjectures** | `goals/t3-open-conjectures/` | Iconic unsolved mathematical conjectures with airtight, pure-Mathlib statements (Strong Goldbach, Twin Prime, Legendre, Collatz, Riemann Hypothesis, Erdős–Straus, Odd Perfect Numbers) | Long-term cultural & scientific landmarks open to continuous `0x21 GOAL_SPONSOR` funding and `0x22` decomposition routes |
+| Tier | Directories | Count & Escrow | Purpose & Highlights |
+| :--- | :--- | :---: | :--- |
+| **T0 · Onboarding** | `goals/t0-onboarding/` | **6** (`100 QED`) | Fast, self-contained warmup problems verifying `sync-catalog → shake → check --local → goal-commit → submit-proof` end-to-end |
+| **T1 · Foundational Arsenal** | `goals/t1-analytic-nt/`<br>`goals/t1-combinatorics/`<br>`goals/t1-analysis-algebra/` | **44** (`19,900 QED`) | High-leverage classical weapons **missing from Mathlib `v4.36.0`**: explicit Chebyshev/Rosser–Schoenfeld/Mertens/Nagura bounds, Pólya–Vinogradov, Large Sieve, Erdős–Moser (#1), Lindström Sidon (#30), Sylvester–Schur, Lebesgue–Nagell, Erdős–Szekeres, LYM, Sperner, EKR, Dilworth, Ramsey upper/lower, Schur, Sunflower (#20), Bollobás Two-Families, Dirac, Vizing, Brooks, Helly, Sylvester–Gallai, Robbins Stirling, Euler–Maclaurin, Hilbert, Chernoff, Lovász Local Lemma, Hardy, Carleman, Wirtinger, Khintchine, Borsuk–Ulam, Nash Equilibrium |
+| **T2 · Proved Giants & GRH/ERH** | `goals/t2-flagship-theorems/`<br>`goals/t2-grh-erh/` | **30** (`50,000 QED`) | **22 unconditional proved landmarks** (PNT $\psi$/$\pi$, de la Vallée Poussin zero-free region, Mertens 2nd, Brun, Legendre 3-squares, Mihăilescu, Apéry $\zeta(3)$, Lindemann $\pi$, Chen, Helfgott Ternary Goldbach, Green–Tao, Maynard–Tao $H \le 246$, Van der Waerden, Kővári–Sós–Turán, Roth 3-AP, Huang Sensitivity, Cap Set, Tao Erdős Discrepancy, Perron–Frobenius, Weyl Equidistribution, Brouwer) **+ 8 proved GRH/ERH conditional theorems & criteria** (Robin, Lagarias, Von Koch, Schoenfeld explicit RH, Cramér RH gaps, Bach GRH least QNR, GRH PNT in AP, Hooley ERH Artin) |
+| **T3 · Open Monuments & Frontier** | `goals/t3-open-conjectures/` | **20** (`180,000 QED`) | Iconic unsolved conjectures & modern frontier verification benchmarks: Strong Goldbach, Twin Prime, Legendre, Collatz, RH, **GRH**, **ERH**, **abc**, **Beal**, **Artin (unconditional)**, Landau $n^2+1$, Polignac, Brocard (OEIS A146968), Sophie Germain (OEIS A005384), $e+\pi$ irrationality, Erdős–Straus, Odd Perfect Numbers, **Erdős #1 (OEIS A276661)**, **PFR / Marton's Conjecture (2023)**, **Campos–Griffiths–Morris–Sahasrabudhe Exponential Ramsey (2023)** |
 
 ---
 

@@ -1,12 +1,12 @@
 # Official Lemmarium Genesis Arsenal Manifest (`spec-v1.0.0-rc17`)
-# 50 curated pure-Mathlib goals | Total locked genesis escrow: 100,000 QED
-# - T0 Onboarding:               6 goals  (   100 QED)
-# - T1 Foundational Arsenal:    24 goals  ( 9,900 QED)
-# - T2 Flagship Formalizations: 13 goals  (20,000 QED)
-# - T3 Open Conjectures:         7 goals  (70,000 QED)
+# 100 curated pure-Mathlib goals | Total locked genesis escrow: 250,000 QED
+# - T0 Onboarding:               6 goals  (    100 QED)
+# - T1 Foundational Arsenal:    44 goals  ( 19,900 QED)
+# - T2 Proved & GRH/ERH Giants: 30 goals  ( 50,000 QED)
+# - T3 Open & Frontier Giants:  20 goals  (180,000 QED)
 
 [meta]
-version = "0.1.0-draft"
+version = "0.2.0"
 protocol_spec = "spec-v1.0.0-rc17"
 foundation = "mathlib-v4.36.0"
 
@@ -182,6 +182,76 @@ statement_file = "goals/t1-analytic-nt/11_zeta_nonvanishing_re_one.lean"
 mathlib_gap = "Essential PNT gateway absent from Mathlib v4.36.0"
 reference = "Hadamard (1896); de la Vallée Poussin (1896)"
 
+[[goals]]
+goal_id = "t1/nt/chebyshev-psi-explicit-lower"
+tier = "t1"
+domain = "analytic-nt"
+title = "Explicit Chebyshev Lower Bound: psi(x) > 0.88 x for x >= 29"
+escrow_qed = 450
+statement_file = "goals/t1-analytic-nt/12_chebyshev_psi_explicit_lower.lean"
+mathlib_gap = "Sharp explicit lower bound absent from Mathlib v4.36.0"
+reference = "Rosser & Schoenfeld (1962)"
+
+[[goals]]
+goal_id = "t1/nt/chebyshev-theta-explicit-lower"
+tier = "t1"
+domain = "analytic-nt"
+title = "Rosser-Schoenfeld Explicit Lower Bound: theta(x) > 0.84 x for x >= 101"
+escrow_qed = 450
+statement_file = "goals/t1-analytic-nt/13_chebyshev_theta_explicit_lower.lean"
+mathlib_gap = "Sharp explicit lower bound absent from Mathlib v4.36.0"
+reference = "Rosser & Schoenfeld (1962), Theorem 10"
+
+[[goals]]
+goal_id = "t1/nt/polya-vinogradov-inequality"
+tier = "t1"
+domain = "analytic-nt"
+title = "Polya-Vinogradov Character Sum Inequality (<= 6 sqrt(q) log q)"
+escrow_qed = 750
+statement_file = "goals/t1-analytic-nt/14_polya_vinogradov_inequality.lean"
+mathlib_gap = "Core character-sum weapon absent from Mathlib v4.36.0"
+reference = "Pólya (1918); Vinogradov (1918); Schur (1918)"
+
+[[goals]]
+goal_id = "t1/nt/large-sieve-inequality"
+tier = "t1"
+domain = "analytic-nt"
+title = "Montgomery-Vaughan Analytic Large Sieve Inequality (N - 1 + Q^2)"
+escrow_qed = 800
+statement_file = "goals/t1-analytic-nt/15_large_sieve_inequality.lean"
+mathlib_gap = "Foundational Goldbach & Bombieri-Vinogradov weapon absent from Mathlib v4.36.0"
+reference = "Montgomery & Vaughan (1973), Mathematika 20"
+
+[[goals]]
+goal_id = "t1/nt/erdos-1-moser-lower"
+tier = "t1"
+domain = "number-theory"
+title = "Erdos-Moser Variance Lower Bound for Distinct Subset Sums (Erdos #1 Weapon)"
+escrow_qed = 400
+statement_file = "goals/t1-analytic-nt/16_erdos_1_moser_lower.lean"
+mathlib_gap = "Classical second-moment weapon for Erdos #1; absent from Mathlib v4.36.0"
+reference = "Erdős & Moser (1956)"
+
+[[goals]]
+goal_id = "t1/nt/erdos-30-sidon-lindstrom"
+tier = "t1"
+domain = "number-theory"
+title = "Lindstrom Upper Bound on Sidon Sets: |A| <= N^(1/2) + N^(1/4) + 1 (Erdos #30 Weapon)"
+escrow_qed = 400
+statement_file = "goals/t1-analytic-nt/17_erdos_30_sidon_lindstrom.lean"
+mathlib_gap = "Foundational Sidon-set bound absent from Mathlib v4.36.0"
+reference = "B. Lindström (1969), Canad. Math. Bull. 12"
+
+[[goals]]
+goal_id = "t1/nt/lebesgue-nagell-x2-plus-1"
+tier = "t1"
+domain = "number-theory"
+title = "Lebesgue's Diophantine Theorem: x^2 + 1 != y^n for x >= 1, n >= 2"
+escrow_qed = 400
+statement_file = "goals/t1-analytic-nt/18_lebesgue_nagell_x2_plus_1.lean"
+mathlib_gap = "Classic Gaussian-integer Diophantine weapon absent from Mathlib v4.36.0"
+reference = "V.-A. Lebesgue (1850)"
+
 # ============================================================================
 # Tier 1 — Foundational Arsenal: Combinatorics, Order & Ramsey (8 goals · 2,650 QED)
 # ============================================================================
@@ -266,6 +336,76 @@ statement_file = "goals/t1-combinatorics/08_schur_theorem.lean"
 mathlib_gap = "Absent from Mathlib v4.36.0; gateway to arithmetic Ramsey theory"
 reference = "I. Schur (1916)"
 
+[[goals]]
+goal_id = "t1/comb/erdos-rado-sunflower"
+tier = "t1"
+domain = "combinatorics"
+title = "Erdos-Rado Sunflower Lemma (Erdos #20 Weapon)"
+escrow_qed = 450
+statement_file = "goals/t1-combinatorics/09_erdos_rado_sunflower.lean"
+mathlib_gap = "Foundational extremal set-system weapon absent from Mathlib v4.36.0"
+reference = "Erdős & Rado (1960), J. London Math. Soc. 35"
+
+[[goals]]
+goal_id = "t1/comb/bollobas-two-families"
+tier = "t1"
+domain = "combinatorics"
+title = "Bollobas Two-Families Theorem"
+escrow_qed = 450
+statement_file = "goals/t1-combinatorics/10_bollobas_two_families.lean"
+mathlib_gap = "Generalizes LYM/Sperner; absent from Mathlib v4.36.0"
+reference = "B. Bollobás (1965), Acta Math. Acad. Sci. Hungar. 16"
+
+[[goals]]
+goal_id = "t1/comb/dirac-hamiltonian"
+tier = "t1"
+domain = "graph-theory"
+title = "Dirac's Theorem on Hamiltonian Cycles (2 deg(v) >= n)"
+escrow_qed = 450
+statement_file = "goals/t1-combinatorics/11_dirac_hamiltonian.lean"
+mathlib_gap = "Absent from Mathlib v4.36.0"
+reference = "G. A. Dirac (1952), Proc. London Math. Soc. 2"
+
+[[goals]]
+goal_id = "t1/comb/vizing-edge-coloring"
+tier = "t1"
+domain = "graph-theory"
+title = "Vizing's Edge-Coloring Theorem (chi'(G) <= Delta + 1)"
+escrow_qed = 650
+statement_file = "goals/t1-combinatorics/12_vizing_edge_coloring.lean"
+mathlib_gap = "Flagship graph-coloring weapon absent from Mathlib v4.36.0"
+reference = "V. G. Vizing (1964)"
+
+[[goals]]
+goal_id = "t1/comb/brooks-coloring"
+tier = "t1"
+domain = "graph-theory"
+title = "Brooks' Vertex-Coloring Theorem (chi(G) <= Delta for Delta >= 3)"
+escrow_qed = 500
+statement_file = "goals/t1-combinatorics/13_brooks_coloring.lean"
+mathlib_gap = "Absent from Mathlib v4.36.0"
+reference = "R. L. Brooks (1941), Math. Proc. Cambridge Phil. Soc. 37"
+
+[[goals]]
+goal_id = "t1/comb/helly-theorem-rn"
+tier = "t1"
+domain = "discrete-geometry"
+title = "Helly's Theorem for Finite Families of Convex Sets in R^d"
+escrow_qed = 450
+statement_file = "goals/t1-combinatorics/14_helly_theorem_rn.lean"
+mathlib_gap = "Mathlib v4.36.0 has Caratheodory/Radon but not Helly's Theorem"
+reference = "E. Helly (1923)"
+
+[[goals]]
+goal_id = "t1/comb/sylvester-gallai"
+tier = "t1"
+domain = "discrete-geometry"
+title = "Sylvester-Gallai Theorem on Ordinary Lines in R^2"
+escrow_qed = 400
+statement_file = "goals/t1-combinatorics/15_sylvester_gallai.lean"
+mathlib_gap = "Classic incidence-geometry weapon absent from Mathlib v4.36.0"
+reference = "Sylvester (1893); Gallai (1944)"
+
 # ============================================================================
 # Tier 1 — Foundational Arsenal: Analysis, Summation & Probability (5 goals · 2,350 QED)
 # ============================================================================
@@ -319,6 +459,66 @@ escrow_qed = 450
 statement_file = "goals/t1-analysis-algebra/05_lovasz_local_lemma_symmetric.lean"
 mathlib_gap = "Absent from Mathlib v4.36.0; cornerstone probabilistic combinatorics tool"
 reference = "Erdős & Lovász (1975)"
+
+[[goals]]
+goal_id = "t1/analysis/hardy-discrete-inequality"
+tier = "t1"
+domain = "analysis"
+title = "Hardy's Discrete Inequality with Sharp Constant (p / (p - 1))^p"
+escrow_qed = 450
+statement_file = "goals/t1-analysis-algebra/06_hardy_discrete_inequality.lean"
+mathlib_gap = "Absent from Mathlib v4.36.0"
+reference = "G. H. Hardy (1920), Math. Z. 6"
+
+[[goals]]
+goal_id = "t1/analysis/carleman-inequality"
+tier = "t1"
+domain = "analysis"
+title = "Carleman's Inequality with Sharp Constant e"
+escrow_qed = 450
+statement_file = "goals/t1-analysis-algebra/07_carleman_inequality.lean"
+mathlib_gap = "Absent from Mathlib v4.36.0"
+reference = "T. Carleman (1922)"
+
+[[goals]]
+goal_id = "t1/analysis/wirtinger-inequality"
+tier = "t1"
+domain = "analysis"
+title = "Wirtinger's Poincare Inequality on 2pi-Periodic C^1 Mean-Zero Functions"
+escrow_qed = 450
+statement_file = "goals/t1-analysis-algebra/08_wirtinger_inequality.lean"
+mathlib_gap = "Absent from Mathlib v4.36.0; unlocks isoperimetric & Fourier bounds"
+reference = "W. Wirtinger; Blaschke (1916)"
+
+[[goals]]
+goal_id = "t1/analysis/khintchine-l1-inequality"
+tier = "t1"
+domain = "probability"
+title = "Khintchine L^1-L^2 Inequality with Sharp Szarek Constant 1/sqrt(2)"
+escrow_qed = 550
+statement_file = "goals/t1-analysis-algebra/09_khintchine_l1_inequality.lean"
+mathlib_gap = "Absent from Mathlib v4.36.0"
+reference = "Khintchine (1923); Szarek (1976)"
+
+[[goals]]
+goal_id = "t1/analysis/borsuk-ulam"
+tier = "t1"
+domain = "topology"
+title = "Borsuk-Ulam Antipodal Theorem on S^n -> R^n"
+escrow_qed = 600
+statement_file = "goals/t1-analysis-algebra/10_borsuk_ulam.lean"
+mathlib_gap = "Topological combinatorics weapon absent from Mathlib v4.36.0"
+reference = "K. Borsuk (1933)"
+
+[[goals]]
+goal_id = "t1/analysis/nash-equilibrium-finite"
+tier = "t1"
+domain = "game-theory"
+title = "Nash Equilibrium Existence for Finite Two-Player Strategic Games"
+escrow_qed = 500
+statement_file = "goals/t1-analysis-algebra/11_nash_equilibrium_finite.lean"
+mathlib_gap = "Absent from Mathlib v4.36.0; directly unlocked by Brouwer/Kakutani"
+reference = "J. F. Nash (1950), PNAS 36"
 
 # ============================================================================
 # Tier 2 — Flagship Proved Theorems Missing from Mathlib v4.36.0 (13 goals · 20,000 QED)
@@ -454,6 +654,180 @@ statement_file = "goals/t2-flagship-theorems/13_brouwer_fixed_point.lean"
 mathlib_gap = "Landmark topological theorem absent from Mathlib v4.36.0; unlocks Nash equilibrium & PDE existence"
 reference = "L. E. J. Brouwer (1911)"
 
+[[goals]]
+goal_id = "t2/nt/apery-zeta-three-irrational"
+tier = "t2"
+domain = "number-theory"
+title = "Apery's Theorem: Irrationality of zeta(3)"
+escrow_qed = 1500
+statement_file = "goals/t2-flagship-theorems/14_apery_zeta_three_irrational.lean"
+mathlib_gap = "Classic irrationality landmark absent from Mathlib v4.36.0"
+reference = "R. Apéry (1979)"
+
+[[goals]]
+goal_id = "t2/nt/lindemann-pi-transcendental"
+tier = "t2"
+domain = "number-theory"
+title = "Lindemann's Theorem: Transcendence of pi over Q"
+escrow_qed = 1500
+statement_file = "goals/t2-flagship-theorems/15_lindemann_pi_transcendental.lean"
+mathlib_gap = "Mathlib v4.36.0 only contains Lindemann AnalyticalPart, not Transcendental Q Real.pi"
+reference = "F. von Lindemann (1882)"
+
+[[goals]]
+goal_id = "t2/nt/chen-theorem"
+tier = "t2"
+domain = "analytic-nt"
+title = "Chen's Theorem: Every Large Even Integer is p + P_2"
+escrow_qed = 2500
+statement_file = "goals/t2-flagship-theorems/16_chen_theorem.lean"
+mathlib_gap = "Closest unconditional theorem to Strong Goldbach; absent from Mathlib v4.36.0"
+reference = "J. R. Chen (1973), Sci. Sinica 16"
+
+[[goals]]
+goal_id = "t2/nt/helfgott-ternary-goldbach"
+tier = "t2"
+domain = "analytic-nt"
+title = "Helfgott's Ternary Goldbach Theorem: Every Odd n >= 7 is p + q + r"
+escrow_qed = 3000
+statement_file = "goals/t2-flagship-theorems/17_helfgott_ternary_goldbach.lean"
+mathlib_gap = "Modern 2013 circle-method landmark absent from Mathlib v4.36.0"
+reference = "H. A. Helfgott (2013)"
+
+[[goals]]
+goal_id = "t2/nt/green-tao-primes-ap"
+tier = "t2"
+domain = "analytic-nt"
+title = "Green-Tao Theorem: Arbitrarily Long Arithmetic Progressions of Primes"
+escrow_qed = 3000
+statement_file = "goals/t2-flagship-theorems/18_green_tao_primes_ap.lean"
+mathlib_gap = "2008 Fields-Medal landmark absent from Mathlib v4.36.0"
+reference = "B. Green & T. Tao (2008), Ann. of Math. 167"
+
+[[goals]]
+goal_id = "t2/nt/maynard-tao-bounded-gaps"
+tier = "t2"
+domain = "analytic-nt"
+title = "Zhang-Maynard-Tao-Polymath8b Bounded Gaps Between Primes (H <= 246)"
+escrow_qed = 2500
+statement_file = "goals/t2-flagship-theorems/19_maynard_tao_bounded_gaps.lean"
+mathlib_gap = "Modern prime-gap sieve breakthrough absent from Mathlib v4.36.0"
+reference = "Zhang (2014); Maynard (2015); Polymath8b (2014)"
+
+[[goals]]
+goal_id = "t2/comb/huang-sensitivity-theorem"
+tier = "t2"
+domain = "combinatorics"
+title = "Huang's Sensitivity Theorem on the n-Hypercube"
+escrow_qed = 1000
+statement_file = "goals/t2-flagship-theorems/20_huang_sensitivity_theorem.lean"
+mathlib_gap = "2019 spectral breakthrough absent from Mathlib v4.36.0"
+reference = "H. Huang (2019), Ann. of Math. 190"
+
+[[goals]]
+goal_id = "t2/comb/cap-set-ellenberg-gijswijt"
+tier = "t2"
+domain = "combinatorics"
+title = "Ellenberg-Gijswijt / Croot-Lev-Pach Cap Set Bound in F_3^n"
+escrow_qed = 1500
+statement_file = "goals/t2-flagship-theorems/21_cap_set_ellenberg_gijswijt.lean"
+mathlib_gap = "2016 polynomial-method landmark absent from Mathlib v4.36.0"
+reference = "Croot, Lev & Pach (2017); Ellenberg & Gijswijt (2017), Ann. of Math. 185"
+
+[[goals]]
+goal_id = "t2/comb/tao-erdos-discrepancy"
+tier = "t2"
+domain = "combinatorics"
+title = "Tao's Resolution of the Erdos Discrepancy Problem"
+escrow_qed = 2000
+statement_file = "goals/t2-flagship-theorems/22_tao_erdos_discrepancy.lean"
+mathlib_gap = "2015 breakthrough absent from Mathlib v4.36.0"
+reference = "T. Tao (2016), Discrete Analysis"
+
+# ============================================================================
+# Tier 2 — Proved GRH / ERH Conditional Theorems & RH Equivalences (8 goals · 11,500 QED)
+# ============================================================================
+
+[[goals]]
+goal_id = "t2/grh/robin-rh-criterion"
+tier = "t2"
+domain = "grh-erh"
+title = "Robin's Criterion: RH <=> sigma(n) < e^gamma n log log n for n >= 5041"
+escrow_qed = 1400
+statement_file = "goals/t2-grh-erh/01_robin_rh_criterion.lean"
+mathlib_gap = "Famous arithmetic equivalence of RH absent from Mathlib v4.36.0"
+reference = "G. Robin (1984), J. Math. Pures Appl. 63"
+
+[[goals]]
+goal_id = "t2/grh/lagarias-rh-criterion"
+tier = "t2"
+domain = "grh-erh"
+title = "Lagarias's Elementary RH Criterion: RH <=> sigma(n) <= H_n + e^{H_n} log H_n"
+escrow_qed = 1400
+statement_file = "goals/t2-grh-erh/02_lagarias_rh_criterion.lean"
+mathlib_gap = "Purely elementary RH equivalence absent from Mathlib v4.36.0"
+reference = "J. C. Lagarias (2002), Amer. Math. Monthly 109"
+
+[[goals]]
+goal_id = "t2/grh/von-koch-rh-psi-error"
+tier = "t2"
+domain = "grh-erh"
+title = "Von Koch's Conditional Theorem: RH => |psi(x) - x| <= C sqrt(x) (log x)^2"
+escrow_qed = 1200
+statement_file = "goals/t2-grh-erh/03_von_koch_rh_psi_error.lean"
+mathlib_gap = "Classic RH error-term weapon absent from Mathlib v4.36.0"
+reference = "H. von Koch (1901), Acta Math. 24"
+
+[[goals]]
+goal_id = "t2/grh/schoenfeld-rh-psi-explicit"
+tier = "t2"
+domain = "grh-erh"
+title = "Schoenfeld's Explicit RH Bound: |psi(x) - x| <= sqrt(x) (log x)^2 / (8 pi)"
+escrow_qed = 1500
+statement_file = "goals/t2-grh-erh/04_schoenfeld_rh_psi_explicit.lean"
+mathlib_gap = "Sharp explicit RH prime-distribution weapon absent from Mathlib v4.36.0"
+reference = "L. Schoenfeld (1976), Math. Comp. 30, Theorem 10"
+
+[[goals]]
+goal_id = "t2/grh/cramer-rh-prime-gaps"
+tier = "t2"
+domain = "grh-erh"
+title = "Cramer's Conditional Theorem: RH => Prime in (x, x + C sqrt(x) log x]"
+escrow_qed = 1200
+statement_file = "goals/t2-grh-erh/05_cramer_rh_prime_gaps.lean"
+mathlib_gap = "Conditional short-interval prime bound absent from Mathlib v4.36.0"
+reference = "H. Cramér (1920)"
+
+[[goals]]
+goal_id = "t2/grh/bach-grh-least-qnr"
+tier = "t2"
+domain = "grh-erh"
+title = "Bach's Explicit GRH Bound on Least Quadratic Nonresidue: n_p <= 2 (log p)^2"
+escrow_qed = 1400
+statement_file = "goals/t2-grh-erh/06_bach_grh_least_qnr.lean"
+mathlib_gap = "Core algorithmic number theory GRH theorem absent from Mathlib v4.36.0"
+reference = "E. Bach (1990), Math. Comp. 55, Theorem 2"
+
+[[goals]]
+goal_id = "t2/grh/grh-primes-in-ap-error"
+tier = "t2"
+domain = "grh-erh"
+title = "GRH Effective Prime Number Theorem in Arithmetic Progressions"
+escrow_qed = 1600
+statement_file = "goals/t2-grh-erh/07_grh_primes_in_ap_error.lean"
+mathlib_gap = "Key GRH Goldbach/sieve weapon absent from Mathlib v4.36.0"
+reference = "Titchmarsh (1930); Davenport, Multiplicative Number Theory Ch. 20"
+
+[[goals]]
+goal_id = "t2/grh/hooley-erh-artin-primitive-root"
+tier = "t2"
+domain = "grh-erh"
+title = "Hooley's Conditional Proof of Artin's Primitive Root Conjecture Under ERH"
+escrow_qed = 1800
+statement_file = "goals/t2-grh-erh/08_hooley_erh_artin_primitive_root.lean"
+mathlib_gap = "Classic ERH Dedekind-zeta application absent from Mathlib v4.36.0"
+reference = "C. Hooley (1967), J. Reine Angew. Math. 225"
+
 # ============================================================================
 # Tier 3 — Iconic Open Mathematical Conjectures (7 goals · 70,000 QED)
 # ============================================================================
@@ -527,3 +901,133 @@ escrow_qed = 5000
 statement_file = "goals/t3-open-conjectures/07_odd_perfect_number.lean"
 mathlib_gap = "Oldest unsolved problem in number theory"
 reference = "Euclid; Euler"
+
+[[goals]]
+goal_id = "t3/open/generalized-riemann-hypothesis"
+tier = "t3"
+domain = "open-conjecture"
+title = "Generalized Riemann Hypothesis (GRH) for All Dirichlet L-Functions"
+escrow_qed = 18000
+statement_file = "goals/t3-open-conjectures/08_generalized_riemann_hypothesis.lean"
+mathlib_gap = "Flagship analytic NT conjecture; unlocks all T2 GRH theorems automatically"
+reference = "Piltz (1884)"
+
+[[goals]]
+goal_id = "t3/open/extended-riemann-hypothesis"
+tier = "t3"
+domain = "open-conjecture"
+title = "Extended Riemann Hypothesis (ERH) for All Dedekind Zeta Functions"
+escrow_qed = 20000
+statement_file = "goals/t3-open-conjectures/09_extended_riemann_hypothesis.lean"
+mathlib_gap = "Flagship algebraic NT conjecture & frontier AI verification benchmark"
+reference = "Extended Riemann Hypothesis (Dedekind zeta)"
+
+[[goals]]
+goal_id = "t3/open/abc-conjecture"
+tier = "t3"
+domain = "open-conjecture"
+title = "The abc Conjecture (Oesterle-Masser)"
+escrow_qed = 14000
+statement_file = "goals/t3-open-conjectures/10_abc_conjecture.lean"
+mathlib_gap = "Landmark Diophantine conjecture & frontier AI formalization benchmark"
+reference = "Oesterlé (1985); Masser (1985)"
+
+[[goals]]
+goal_id = "t3/open/beal-conjecture"
+tier = "t3"
+domain = "open-conjecture"
+title = "Beal's Conjecture on Generalized Fermat Equations"
+escrow_qed = 9000
+statement_file = "goals/t3-open-conjectures/11_beal_conjecture.lean"
+mathlib_gap = "Generalized Fermat conjecture & frontier verification target"
+reference = "A. Beal (1993)"
+
+[[goals]]
+goal_id = "t3/open/artin-primitive-root-unconditional"
+tier = "t3"
+domain = "open-conjecture"
+title = "Artin's Primitive Root Conjecture (Unconditional)"
+escrow_qed = 8000
+statement_file = "goals/t3-open-conjectures/12_artin_primitive_root_unconditional.lean"
+mathlib_gap = "Classic number theory conjecture; also unlocked by ERH + Hooley (1967)"
+reference = "E. Artin (1927)"
+
+[[goals]]
+goal_id = "t3/open/landau-n2-plus-1-primes"
+tier = "t3"
+domain = "open-conjecture"
+title = "Landau's Fourth Problem: Infinitely Many Primes of the Form n^2 + 1"
+escrow_qed = 8000
+statement_file = "goals/t3-open-conjectures/13_landau_n2_plus_1_primes.lean"
+mathlib_gap = "Unsolved Landau problem (1912)"
+reference = "E. Landau (1912 ICM)"
+
+[[goals]]
+goal_id = "t3/open/polignac-conjecture"
+tier = "t3"
+domain = "open-conjecture"
+title = "Polignac's Conjecture on Infinitely Many Prime Gaps of Every Even Size 2k"
+escrow_qed = 6000
+statement_file = "goals/t3-open-conjectures/14_polignac_conjecture.lean"
+mathlib_gap = "Generalizes Twin Prime Conjecture to all even gaps"
+reference = "A. de Polignac (1849)"
+
+[[goals]]
+goal_id = "t3/open/brocard-problem"
+tier = "t3"
+domain = "open-conjecture"
+title = "Brocard's Problem (OEIS A146968): n! + 1 = m^2 Only for n in {4, 5, 7}"
+escrow_qed = 5000
+statement_file = "goals/t3-open-conjectures/15_brocard_problem.lean"
+mathlib_gap = "Classic open Diophantine & OEIS problem"
+reference = "H. Brocard (1876); S. Ramanujan (1913)"
+
+[[goals]]
+goal_id = "t3/open/sophie-germain-primes"
+tier = "t3"
+domain = "open-conjecture"
+title = "Infinitely Many Sophie Germain Primes (OEIS A005384)"
+escrow_qed = 5000
+statement_file = "goals/t3-open-conjectures/16_sophie_germain_primes.lean"
+mathlib_gap = "Unsolved classical prime-pattern conjecture"
+reference = "S. Germain; Dickson"
+
+[[goals]]
+goal_id = "t3/open/irrational-e-plus-pi"
+tier = "t3"
+domain = "open-conjecture"
+title = "Irrationality of e + pi"
+escrow_qed = 5000
+statement_file = "goals/t3-open-conjectures/17_irrational_e_plus_pi.lean"
+mathlib_gap = "Famous open transcendence/irrationality benchmark"
+reference = "Classical open problem in transcendental number theory"
+
+[[goals]]
+goal_id = "t3/frontier/erdos-1-distinct-subset-sums"
+tier = "t3"
+domain = "erdos"
+title = "Erdos Problem #1 (OEIS A276661): Distinct Subset Sums N >= c * 2^|A|"
+escrow_qed = 4000
+statement_file = "goals/t3-open-conjectures/18_erdos_1_distinct_subset_sums.lean"
+mathlib_gap = "Flagship Erdos conjecture paired with T1 Erdos-Moser weapon"
+reference = "P. Erdős (1931), Erdos Problem #1"
+
+[[goals]]
+goal_id = "t3/frontier/pfr-marton-f2"
+tier = "t3"
+domain = "frontier-proved"
+title = "Polynomial Freiman-Ruzsa (Marton's Conjecture over F_2^n, 2023 Breakthrough)"
+escrow_qed = 4000
+statement_file = "goals/t3-open-conjectures/19_pfr_marton_f2.lean"
+mathlib_gap = "2023 frontier additive-combinatorics breakthrough absent from Mathlib v4.36.0"
+reference = "Gowers, Green, Manners & Tao (2023), Ann. of Math."
+
+[[goals]]
+goal_id = "t3/frontier/campos-ramsey-exponential"
+tier = "t3"
+domain = "frontier-proved"
+title = "Exponential Improvement for Diagonal Ramsey Numbers R(k,k) <= (4 - eps)^k (2023)"
+escrow_qed = 4000
+statement_file = "goals/t3-open-conjectures/20_campos_ramsey_exponential.lean"
+mathlib_gap = "2023 breakthrough improving Erdos-Szekeres (1935); absent from Mathlib v4.36.0"
+reference = "Campos, Griffiths, Morris & Sahasrabudhe (2023)"
