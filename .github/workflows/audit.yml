@@ -1,0 +1,24 @@
+name: Audit Genesis Goals
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  static-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout genesis goals
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run static schema, SPEC-02 format & size audit
+        run: python3 scripts/audit_goals.py --manifest manifest.toml --static-only
+
+      - name: Verify init-network TOML export
+        run: python3 scripts/build_genesis_goals.py --manifest manifest.toml --out-toml build/genesis-goals-snippet.toml

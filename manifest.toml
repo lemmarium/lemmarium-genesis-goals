@@ -1,0 +1,529 @@
+# Official Lemmarium Genesis Arsenal Manifest (`spec-v1.0.0-rc17`)
+# 50 curated pure-Mathlib goals | Total locked genesis escrow: 100,000 QED
+# - T0 Onboarding:               6 goals  (   100 QED)
+# - T1 Foundational Arsenal:    24 goals  ( 9,900 QED)
+# - T2 Flagship Formalizations: 13 goals  (20,000 QED)
+# - T3 Open Conjectures:         7 goals  (70,000 QED)
+
+[meta]
+version = "0.1.0-draft"
+protocol_spec = "spec-v1.0.0-rc17"
+foundation = "mathlib-v4.36.0"
+
+# ============================================================================
+# Tier 0 — Onboarding Warmup (6 goals · 100 QED)
+# ============================================================================
+
+[[goals]]
+goal_id = "t0/algebra/binomial-cube"
+tier = "t0"
+domain = "algebra"
+title = "Binomial Cube Identity on Int"
+escrow_qed = 10
+statement_file = "goals/t0-onboarding/01_binomial_cube.lean"
+mathlib_gap = "Onboarding warmup for CLI/prover workflow verification"
+
+[[goals]]
+goal_id = "t0/nt/divisibility-six"
+tier = "t0"
+domain = "number-theory"
+title = "Divisibility of n(n+1)(2n+1) by 6"
+escrow_qed = 15
+statement_file = "goals/t0-onboarding/02_divisibility_six.lean"
+mathlib_gap = "Onboarding warmup for elementary divisibility"
+
+[[goals]]
+goal_id = "t0/algebra/am-gm-three-int"
+tier = "t0"
+domain = "algebra"
+title = "Three-Variable Quadratic Inequality on Int"
+escrow_qed = 15
+statement_file = "goals/t0-onboarding/03_am_gm_three_int.lean"
+mathlib_gap = "Onboarding warmup for algebraic inequalities"
+
+[[goals]]
+goal_id = "t0/algebra/cauchy-schwarz-2d"
+tier = "t0"
+domain = "algebra"
+title = "2D Integer Cauchy-Schwarz Inequality"
+escrow_qed = 20
+statement_file = "goals/t0-onboarding/04_cauchy_schwarz_2d.lean"
+mathlib_gap = "Onboarding warmup for quadratic identities"
+
+[[goals]]
+goal_id = "t0/combinatorics/nicomachus-sum-cubes"
+tier = "t0"
+domain = "combinatorics"
+title = "Nicomachus Sum of Cubes Identity (Finset)"
+escrow_qed = 20
+statement_file = "goals/t0-onboarding/05_nicomachus_sum_cubes.lean"
+mathlib_gap = "Onboarding warmup using Mathlib Finset sums"
+
+[[goals]]
+goal_id = "t0/nt/infinitely-many-primes-mod4-3"
+tier = "t0"
+domain = "number-theory"
+title = "Infinitely Many Primes Congruent to 3 mod 4"
+escrow_qed = 20
+statement_file = "goals/t0-onboarding/06_primes_mod4_eq3.lean"
+mathlib_gap = "Onboarding warmup for elementary prime-number proofs"
+
+# ============================================================================
+# Tier 1 — Foundational Arsenal: Analytic & Elementary Number Theory (11 goals · 4,900 QED)
+# ============================================================================
+
+[[goals]]
+goal_id = "t1/nt/sylvester-schur"
+tier = "t1"
+domain = "number-theory"
+title = "Sylvester-Schur Theorem on Prime Divisors of Consecutive Products"
+escrow_qed = 300
+statement_file = "goals/t1-analytic-nt/01_sylvester_schur.lean"
+mathlib_gap = "Generalizes Bertrand's postulate; absent from Mathlib v4.36.0"
+reference = "Sylvester (1892); Schur (1929); Erdős (1934)"
+
+[[goals]]
+goal_id = "t1/nt/nagura-prime-gap"
+tier = "t1"
+domain = "number-theory"
+title = "Nagura's Theorem: Prime in (x, 6x/5) for x >= 25"
+escrow_qed = 500
+statement_file = "goals/t1-analytic-nt/02_nagura_prime_gap.lean"
+mathlib_gap = "Mathlib v4.36.0 only proves Bertrand (x, 2x); absent from Mathlib v4.36.0"
+reference = "J. Nagura (1952), Proc. Japan Acad. 28, 177-181"
+
+[[goals]]
+goal_id = "t1/nt/chebyshev-theta-explicit-upper"
+tier = "t1"
+domain = "analytic-nt"
+title = "Rosser-Schoenfeld Explicit Upper Bound: theta(x) < 1.01624 x"
+escrow_qed = 450
+statement_file = "goals/t1-analytic-nt/03_chebyshev_theta_explicit_upper.lean"
+mathlib_gap = "Mathlib v4.36.0 only has theta(x) <= log(4) * x (~1.3863 x)"
+reference = "Rosser & Schoenfeld (1962), Illinois J. Math. 6, Theorem 9"
+
+[[goals]]
+goal_id = "t1/nt/chebyshev-psi-explicit-upper"
+tier = "t1"
+domain = "analytic-nt"
+title = "Rosser-Schoenfeld Explicit Upper Bound: psi(x) < 1.03883 x"
+escrow_qed = 450
+statement_file = "goals/t1-analytic-nt/04_chebyshev_psi_explicit_upper.lean"
+mathlib_gap = "Sharp explicit Chebyshev psi bound absent from Mathlib v4.36.0"
+reference = "Rosser & Schoenfeld (1962), Illinois J. Math. 6, Theorem 12"
+
+[[goals]]
+goal_id = "t1/nt/mertens-first-explicit"
+tier = "t1"
+domain = "analytic-nt"
+title = "Mertens' First Theorem (Explicit): |sum_{p <= x} (log p)/p - log x| <= 2"
+escrow_qed = 400
+statement_file = "goals/t1-analytic-nt/05_mertens_first_explicit.lean"
+mathlib_gap = "No Mertens theorem module exists in Mathlib v4.36.0"
+reference = "F. Mertens (1874); Hardy & Wright Theorem 425"
+
+[[goals]]
+goal_id = "t1/nt/mertens-third-theorem"
+tier = "t1"
+domain = "analytic-nt"
+title = "Mertens' Third Theorem: log(N) * prod_{p <= N} (1 - 1/p) -> exp(-gamma)"
+escrow_qed = 450
+statement_file = "goals/t1-analytic-nt/06_mertens_third_theorem.lean"
+mathlib_gap = "Absent from Mathlib v4.36.0; foundational product bound for sieve methods"
+reference = "F. Mertens (1874); Hardy & Wright Theorem 429"
+
+[[goals]]
+goal_id = "t1/nt/rosser-nth-prime-lower"
+tier = "t1"
+domain = "analytic-nt"
+title = "Rosser's Theorem: p_n > n log n for All n >= 1"
+escrow_qed = 500
+statement_file = "goals/t1-analytic-nt/07_rosser_nth_prime_lower.lean"
+mathlib_gap = "Explicit nth-prime lower bound absent from Mathlib v4.36.0"
+reference = "J. B. Rosser (1939), Proc. London Math. Soc. 45, 21-44"
+
+[[goals]]
+goal_id = "t1/nt/rosser-schoenfeld-pi-lower"
+tier = "t1"
+domain = "analytic-nt"
+title = "Rosser-Schoenfeld Explicit Lower Bound: pi(n) > n / log n for n >= 17"
+escrow_qed = 500
+statement_file = "goals/t1-analytic-nt/08_rosser_schoenfeld_pi_lower.lean"
+mathlib_gap = "Explicit prime-counting lower bound absent from Mathlib v4.36.0"
+reference = "Rosser & Schoenfeld (1962), Corollary 1"
+
+[[goals]]
+goal_id = "t1/nt/rosser-schoenfeld-pi-upper"
+tier = "t1"
+domain = "analytic-nt"
+title = "Rosser-Schoenfeld Explicit Upper Bound: pi(n) < 1.25506 n / log n"
+escrow_qed = 450
+statement_file = "goals/t1-analytic-nt/09_rosser_schoenfeld_pi_upper.lean"
+mathlib_gap = "Explicit prime-counting upper bound absent from Mathlib v4.36.0"
+reference = "Rosser & Schoenfeld (1962), Corollary 1"
+
+[[goals]]
+goal_id = "t1/nt/divisor-bound-subpolynomial"
+tier = "t1"
+domain = "analytic-nt"
+title = "Classical Divisor Bound: d(n) = O_eps(n^eps) for Every eps > 0"
+escrow_qed = 350
+statement_file = "goals/t1-analytic-nt/10_divisor_bound_subpolynomial.lean"
+mathlib_gap = "Core analytic number theory weapon absent from Mathlib v4.36.0"
+reference = "Hardy & Wright, Theorem 315"
+
+[[goals]]
+goal_id = "t1/nt/zeta-nonvanishing-re-one"
+tier = "t1"
+domain = "analytic-nt"
+title = "Hadamard-de la Vallee Poussin Non-Vanishing: zeta(1 + it) != 0 for t != 0"
+escrow_qed = 550
+statement_file = "goals/t1-analytic-nt/11_zeta_nonvanishing_re_one.lean"
+mathlib_gap = "Essential PNT gateway absent from Mathlib v4.36.0"
+reference = "Hadamard (1896); de la Vallée Poussin (1896)"
+
+# ============================================================================
+# Tier 1 — Foundational Arsenal: Combinatorics, Order & Ramsey (8 goals · 2,650 QED)
+# ============================================================================
+
+[[goals]]
+goal_id = "t1/comb/erdos-szekeres-monotone"
+tier = "t1"
+domain = "combinatorics"
+title = "Erdos-Szekeres Monotone Subsequence Theorem"
+escrow_qed = 250
+statement_file = "goals/t1-combinatorics/01_erdos_szekeres_monotone.lean"
+mathlib_gap = "Absent from Mathlib v4.36.0"
+reference = "Erdős & Szekeres (1935)"
+
+[[goals]]
+goal_id = "t1/comb/lym-inequality"
+tier = "t1"
+domain = "combinatorics"
+title = "Lubell-Yamamoto-Meshalkin (LYM) Inequality for Antichains"
+escrow_qed = 300
+statement_file = "goals/t1-combinatorics/02_lym_inequality.lean"
+mathlib_gap = "Absent from Mathlib v4.36.0; unlocks Sperner and extremal set theory"
+reference = "Yamamoto (1954); Meshalkin (1963); Lubell (1966)"
+
+[[goals]]
+goal_id = "t1/comb/sperner-theorem"
+tier = "t1"
+domain = "combinatorics"
+title = "Sperner's Theorem on Maximum Antichain Size in P(Fin n)"
+escrow_qed = 250
+statement_file = "goals/t1-combinatorics/03_sperner_theorem.lean"
+mathlib_gap = "Absent from Mathlib v4.36.0; directly composable with lym-inequality"
+reference = "E. Sperner (1928)"
+
+[[goals]]
+goal_id = "t1/comb/erdos-ko-rado"
+tier = "t1"
+domain = "combinatorics"
+title = "Erdos-Ko-Rado Theorem for Intersecting k-Uniform Families"
+escrow_qed = 400
+statement_file = "goals/t1-combinatorics/04_erdos_ko_rado.lean"
+mathlib_gap = "Absent from Mathlib v4.36.0"
+reference = "Erdős, Ko & Rado (1961)"
+
+[[goals]]
+goal_id = "t1/comb/dilworth-theorem"
+tier = "t1"
+domain = "combinatorics"
+title = "Dilworth's Theorem on Chain Partitions of Finite Posets"
+escrow_qed = 400
+statement_file = "goals/t1-combinatorics/05_dilworth_theorem.lean"
+mathlib_gap = "Absent from Mathlib v4.36.0"
+reference = "R. P. Dilworth (1950), Ann. of Math. 51"
+
+[[goals]]
+goal_id = "t1/comb/ramsey-erdos-szekeres-upper"
+tier = "t1"
+domain = "combinatorics"
+title = "Quantitative Ramsey Theorem: Erdos-Szekeres Upper Bound R(s+1, t+1) <= C(s+t, s)"
+escrow_qed = 350
+statement_file = "goals/t1-combinatorics/06_ramsey_erdos_szekeres_upper.lean"
+mathlib_gap = "No Ramsey theory module exists in Mathlib v4.36.0"
+reference = "Ramsey (1930); Erdős & Szekeres (1935)"
+
+[[goals]]
+goal_id = "t1/comb/ramsey-erdos-probabilistic-lower"
+tier = "t1"
+domain = "combinatorics"
+title = "Erdos Probabilistic Lower Bound for Diagonal Ramsey Numbers"
+escrow_qed = 350
+statement_file = "goals/t1-combinatorics/07_ramsey_erdos_probabilistic_lower.lean"
+mathlib_gap = "Foundational probabilistic-method weapon absent from Mathlib v4.36.0"
+reference = "P. Erdős (1947), Bull. AMS 53, 292-294"
+
+[[goals]]
+goal_id = "t1/comb/schur-theorem"
+tier = "t1"
+domain = "combinatorics"
+title = "Schur's Theorem on Monochromatic Solutions to x + y = z"
+escrow_qed = 350
+statement_file = "goals/t1-combinatorics/08_schur_theorem.lean"
+mathlib_gap = "Absent from Mathlib v4.36.0; gateway to arithmetic Ramsey theory"
+reference = "I. Schur (1916)"
+
+# ============================================================================
+# Tier 1 — Foundational Arsenal: Analysis, Summation & Probability (5 goals · 2,350 QED)
+# ============================================================================
+
+[[goals]]
+goal_id = "t1/analysis/robbins-stirling-bounds"
+tier = "t1"
+domain = "analysis"
+title = "Robbins' Explicit Double-Sided Stirling Bounds for n!"
+escrow_qed = 450
+statement_file = "goals/t1-analysis-algebra/01_robbins_stirling_bounds.lean"
+mathlib_gap = "Mathlib v4.36.0 has asymptotic Stirling but not Robbins' explicit exp(1/(12n+1))..exp(1/(12n)) bounds"
+reference = "H. Robbins (1955), Amer. Math. Monthly 62, 26-29"
+
+[[goals]]
+goal_id = "t1/analysis/euler-maclaurin-c1"
+tier = "t1"
+domain = "analysis"
+title = "Explicit First-Order Euler-Maclaurin Summation Formula (C^1)"
+escrow_qed = 500
+statement_file = "goals/t1-analysis-algebra/02_euler_maclaurin_c1.lean"
+mathlib_gap = "No Euler-Maclaurin module exists in Mathlib v4.36.0; universal analytic NT tool"
+reference = "Euler (1735); Maclaurin (1742)"
+
+[[goals]]
+goal_id = "t1/analysis/hilbert-inequality"
+tier = "t1"
+domain = "analysis"
+title = "Hilbert's Bilinear Inequality with Sharp Constant pi"
+escrow_qed = 500
+statement_file = "goals/t1-analysis-algebra/03_hilbert_inequality.lean"
+mathlib_gap = "Absent from Mathlib v4.36.0"
+reference = "Hilbert; I. Schur (1911)"
+
+[[goals]]
+goal_id = "t1/analysis/chernoff-multiplicative-upper"
+tier = "t1"
+domain = "probability"
+title = "Multiplicative Chernoff Upper Tail Bound for Independent Bernoullis"
+escrow_qed = 450
+statement_file = "goals/t1-analysis-algebra/04_chernoff_multiplicative_upper.lean"
+mathlib_gap = "Explicit multiplicative Chernoff form absent from Mathlib v4.36.0"
+reference = "H. Chernoff (1952)"
+
+[[goals]]
+goal_id = "t1/analysis/lovasz-local-lemma-symmetric"
+tier = "t1"
+domain = "probability"
+title = "Symmetric Lovasz Local Lemma (Finite Probability Space)"
+escrow_qed = 450
+statement_file = "goals/t1-analysis-algebra/05_lovasz_local_lemma_symmetric.lean"
+mathlib_gap = "Absent from Mathlib v4.36.0; cornerstone probabilistic combinatorics tool"
+reference = "Erdős & Lovász (1975)"
+
+# ============================================================================
+# Tier 2 — Flagship Proved Theorems Missing from Mathlib v4.36.0 (13 goals · 20,000 QED)
+# ============================================================================
+
+[[goals]]
+goal_id = "t2/nt/prime-number-theorem-psi"
+tier = "t2"
+domain = "analytic-nt"
+title = "Prime Number Theorem (Chebyshev Form): psi(x) / x -> 1"
+escrow_qed = 2200
+statement_file = "goals/t2-flagship-theorems/01_prime_number_theorem_psi.lean"
+mathlib_gap = "Flagship analytic NT theorem absent from Mathlib v4.36.0"
+reference = "Hadamard (1896); de la Vallée Poussin (1896)"
+
+[[goals]]
+goal_id = "t2/nt/prime-number-theorem-pi"
+tier = "t2"
+domain = "analytic-nt"
+title = "Prime Number Theorem (Counting Form): pi(n) * log(n) / n -> 1"
+escrow_qed = 1500
+statement_file = "goals/t2-flagship-theorems/02_prime_number_theorem_pi.lean"
+mathlib_gap = "Flagship prime-counting asymptotics absent from Mathlib v4.36.0"
+reference = "Hadamard (1896); de la Vallée Poussin (1896)"
+
+[[goals]]
+goal_id = "t2/nt/zero-free-region-dlvp"
+tier = "t2"
+domain = "analytic-nt"
+title = "Classical de la Vallee Poussin Zero-Free Region for riemannZeta"
+escrow_qed = 1800
+statement_file = "goals/t2-flagship-theorems/03_zero_free_region_dlvp.lean"
+mathlib_gap = "Absent from Mathlib v4.36.0; unlocks effective PNT error terms"
+reference = "de la Vallée Poussin (1899)"
+
+[[goals]]
+goal_id = "t2/nt/mertens-second-theorem"
+tier = "t2"
+domain = "analytic-nt"
+title = "Mertens' Second Theorem: Existence of the Meissel-Mertens Constant"
+escrow_qed = 1000
+statement_file = "goals/t2-flagship-theorems/04_mertens_second_theorem.lean"
+mathlib_gap = "Absent from Mathlib v4.36.0"
+reference = "F. Mertens (1874)"
+
+[[goals]]
+goal_id = "t2/nt/brun-twin-prime-convergence"
+tier = "t2"
+domain = "analytic-nt"
+title = "Brun's Theorem: Convergence of the Sum of Reciprocals of Twin Primes"
+escrow_qed = 1500
+statement_file = "goals/t2-flagship-theorems/05_brun_twin_prime_convergence.lean"
+mathlib_gap = "Landmark sieve-theory theorem absent from Mathlib v4.36.0"
+reference = "V. Brun (1919)"
+
+[[goals]]
+goal_id = "t2/nt/legendre-three-squares"
+tier = "t2"
+domain = "number-theory"
+title = "Legendre's Three-Square Theorem"
+escrow_qed = 1500
+statement_file = "goals/t2-flagship-theorems/06_legendre_three_squares.lean"
+mathlib_gap = "Mathlib v4.36.0 has Lagrange's Four-Square Theorem, not Legendre's Three-Square Theorem"
+reference = "Legendre (1797); Gauss (1801)"
+
+[[goals]]
+goal_id = "t2/nt/mihailescu-catalan"
+tier = "t2"
+domain = "number-theory"
+title = "Mihailescu's Theorem (Catalan's Conjecture)"
+escrow_qed = 2500
+statement_file = "goals/t2-flagship-theorems/07_mihailescu_catalan.lean"
+mathlib_gap = "Landmark Diophantine theorem absent from Mathlib v4.36.0"
+reference = "P. Mihăilescu (2004), J. Reine Angew. Math. 572"
+
+[[goals]]
+goal_id = "t2/comb/van-der-waerden"
+tier = "t2"
+domain = "combinatorics"
+title = "Van der Waerden's Theorem on Monochromatic Arithmetic Progressions"
+escrow_qed = 1200
+statement_file = "goals/t2-flagship-theorems/08_van_der_waerden.lean"
+mathlib_gap = "Absent from Mathlib v4.36.0"
+reference = "B. L. van der Waerden (1927)"
+
+[[goals]]
+goal_id = "t2/comb/kovari-sos-turan"
+tier = "t2"
+domain = "combinatorics"
+title = "Kovari-Sos-Turan Theorem for K_{s,t}-Free Graphs"
+escrow_qed = 1000
+statement_file = "goals/t2-flagship-theorems/09_kovari_sos_turan.lean"
+mathlib_gap = "Mathlib v4.36.0 has Turan for cliques, not Kovari-Sos-Turan for bipartite graphs"
+reference = "Kővári, Sós & Turán (1954)"
+
+[[goals]]
+goal_id = "t2/comb/roth-three-ap"
+tier = "t2"
+domain = "combinatorics"
+title = "Roth's Theorem on 3-Term Arithmetic Progressions (r_3(N) = o(N))"
+escrow_qed = 1800
+statement_file = "goals/t2-flagship-theorems/10_roth_three_ap.lean"
+mathlib_gap = "Landmark additive-combinatorics theorem absent from Mathlib v4.36.0"
+reference = "K. F. Roth (1953), J. London Math. Soc. 28"
+
+[[goals]]
+goal_id = "t2/analysis/perron-frobenius-positive"
+tier = "t2"
+domain = "linear-algebra"
+title = "Perron-Frobenius Theorem for Strictly Positive Real Matrices"
+escrow_qed = 1300
+statement_file = "goals/t2-flagship-theorems/11_perron_frobenius_positive.lean"
+mathlib_gap = "Absent from Mathlib v4.36.0; universal tool across Markov chains & spectral graph theory"
+reference = "O. Perron (1907); G. Frobenius (1912)"
+
+[[goals]]
+goal_id = "t2/analysis/weyl-equidistribution"
+tier = "t2"
+domain = "analysis"
+title = "Weyl's Equidistribution Theorem for Irrational Rotations"
+escrow_qed = 1200
+statement_file = "goals/t2-flagship-theorems/12_weyl_equidistribution.lean"
+mathlib_gap = "Absent from Mathlib v4.36.0"
+reference = "H. Weyl (1916), Math. Ann. 77"
+
+[[goals]]
+goal_id = "t2/topology/brouwer-fixed-point"
+tier = "t2"
+domain = "topology"
+title = "Brouwer Fixed Point Theorem on the Closed Unit Ball in R^n"
+escrow_qed = 1500
+statement_file = "goals/t2-flagship-theorems/13_brouwer_fixed_point.lean"
+mathlib_gap = "Landmark topological theorem absent from Mathlib v4.36.0; unlocks Nash equilibrium & PDE existence"
+reference = "L. E. J. Brouwer (1911)"
+
+# ============================================================================
+# Tier 3 — Iconic Open Mathematical Conjectures (7 goals · 70,000 QED)
+# ============================================================================
+
+[[goals]]
+goal_id = "t3/open/goldbach-conjecture"
+tier = "t3"
+domain = "open-conjecture"
+title = "Strong Goldbach Conjecture"
+escrow_qed = 15000
+statement_file = "goals/t3-open-conjectures/01_goldbach_conjecture.lean"
+mathlib_gap = "Unsolved since 1742"
+reference = "Goldbach-Euler correspondence (1742)"
+
+[[goals]]
+goal_id = "t3/open/twin-prime-conjecture"
+tier = "t3"
+domain = "open-conjecture"
+title = "Twin Prime Conjecture"
+escrow_qed = 10000
+statement_file = "goals/t3-open-conjectures/02_twin_prime_conjecture.lean"
+mathlib_gap = "Unsolved classical conjecture in prime distribution"
+reference = "de Polignac (1849)"
+
+[[goals]]
+goal_id = "t3/open/legendre-conjecture"
+tier = "t3"
+domain = "open-conjecture"
+title = "Legendre's Conjecture on Primes Between Consecutive Squares"
+escrow_qed = 10000
+statement_file = "goals/t3-open-conjectures/03_legendre_conjecture.lean"
+mathlib_gap = "Unsolved Landau problem"
+reference = "A.-M. Legendre (1798)"
+
+[[goals]]
+goal_id = "t3/open/collatz-conjecture"
+tier = "t3"
+domain = "open-conjecture"
+title = "Collatz Conjecture (3n + 1 Problem)"
+escrow_qed = 10000
+statement_file = "goals/t3-open-conjectures/04_collatz_conjecture.lean"
+mathlib_gap = "Unsolved since 1937"
+reference = "L. Collatz (1937)"
+
+[[goals]]
+goal_id = "t3/open/riemann-hypothesis"
+tier = "t3"
+domain = "open-conjecture"
+title = "Riemann Hypothesis"
+escrow_qed = 15000
+statement_file = "goals/t3-open-conjectures/05_riemann_hypothesis.lean"
+mathlib_gap = "Millennium Prize Problem (unsolved since 1859)"
+reference = "B. Riemann (1859)"
+
+[[goals]]
+goal_id = "t3/open/erdos-straus-conjecture"
+tier = "t3"
+domain = "open-conjecture"
+title = "Erdos-Straus Conjecture (4/n = 1/x + 1/y + 1/z)"
+escrow_qed = 5000
+statement_file = "goals/t3-open-conjectures/06_erdos_straus_conjecture.lean"
+mathlib_gap = "Unsolved Egyptian-fraction conjecture (1948)"
+reference = "Erdős & Straus (1948)"
+
+[[goals]]
+goal_id = "t3/open/odd-perfect-number"
+tier = "t3"
+domain = "open-conjecture"
+title = "Non-Existence of Odd Perfect Numbers"
+escrow_qed = 5000
+statement_file = "goals/t3-open-conjectures/07_odd_perfect_number.lean"
+mathlib_gap = "Oldest unsolved problem in number theory"
+reference = "Euclid; Euler"
