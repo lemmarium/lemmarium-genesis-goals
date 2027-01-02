@@ -6,14 +6,46 @@
 
 ---
 
-## 四层题库结构（共 92 道精选题目 · `210,000 QED`）
+## Devnet 社区搬运积累期原则与 Mainnet 总预算规划（`500,000 QED`）
 
-| 层级 | 目录 | 题数与赏金池 | 定位与代表题目 |
-| :--- | :--- | :---: | :--- |
-| **T0 · 入门引导** | `goals/t0-onboarding/` | **6**（`100 QED`） | 轻量自包含热身题，用于端到端跑通 `sync-catalog → shake → check --local → goal-commit → submit-proof` 全流程 |
-| **T1 · 基础武器库** | `goals/t1-analytic-nt/`<br>`goals/t1-combinatorics/`<br>`goals/t1-analysis-algebra/` | **44**（`19,900 QED`） | **Mathlib `v4.36.0` 缺失的高复用经典武器**：显式切比雪夫 / Rosser–Schoenfeld / Mertens / Nagura 素数界、Pólya–Vinogradov、大筛法、Erdős–Moser (#1)、Lindström Sidon (#30)、Sylvester–Schur、Lebesgue–Nagell、Erdős–Szekeres、LYM、Sperner、EKR、Dilworth、Ramsey 上下界、Schur、向日葵引理 (#20)、Bollobás 双族定理、Dirac、Vizing、Brooks、Helly、Sylvester–Gallai、Robbins 斯特林界、Euler–Maclaurin、Hilbert、Chernoff、Lovász 局部引理、Hardy、Carleman、Wirtinger、Khintchine、Borsuk–Ulam、纳什均衡 |
-| **T2 · 经典大定理与前沿移植** | `goals/t2-flagship-theorems/` | **25**（`50,000 QED`） | Mathlib `v4.36.0` 尚未形式化的里程碑定理与前沿移植目标：**RH**、**GRH**、**ERH (`NumberField.dedekindZeta`)**、素数定理 $\psi$/$\pi$、de la Vallée Poussin 无零点区域、Mertens 第二定理、Brun 常数收敛、Legendre 三平方和、Mihăilescu（Catalan 猜想）、Apéry $\zeta(3)$ 无理性、Lindemann $\pi$ 超越性、陈景润定理、Helfgott 弱哥德巴赫、Green–Tao、Maynard–Tao $H \le 246$、Van der Waerden、Kővári–Sós–Turán、Roth 3-AP、黄皓敏感度猜想、Cap Set、陶哲轩 Erdős 偏差问题、Perron–Frobenius、Weyl 均匀分布、Brouwer 不动点 |
-| **T3 · 公开猜想与前沿丰碑** | `goals/t3-open-conjectures/` | **17**（`140,000 QED`） | 标志性未解猜想与现代前沿验证标杆：**强哥德巴赫猜想**、孪生素数猜想、Legendre 猜想、Collatz 猜想、**abc 猜想**、**Beal 猜想**、**Artin 原根猜想（无条件）**、Landau $n^2+1$ 素数、Polignac 猜想、Brocard 问题 (OEIS A146968)、Sophie Germain 素数 (OEIS A005384)、$e+\pi$ 无理性、Erdős–Straus 猜想、奇完全数、**Erdős #1 (OEIS A276661)**、**PFR / Marton 猜想 (2023)**、**Campos–Griffiths–Morris–Sahasrabudhe 指数 Ramsey 改进 (2023)** |
+> **当前阶段定位（Devnet 社区搬运积累期）**：本仓库正处于面向 Mainnet v1 的**高质量定理搬运与红队审题积累期**。搬运选题必须**聚焦前沿与经典的重要数学定理、高复用工具引理**（Mathlib `v4.36.0` 缺失、能沉淀为下游长期复用 `Stub.lean` 武器库的命题），**严格拒绝粗暴大计算/暴力穷举题**（如无数学结构价值的纯 `decide +kernel` 大数打表、机械枚举或单纯烧算力验证题）。
+
+依据主仓 `SPEC-04` 与白皮书约定，**Mainnet v1 预定创世题池总预算为 `500,000 QED`**（主网 0 预挖，全额锁入开放题池；协议硬顶为单题 `≥ 1 QED`、单题源码 `≤ 32 KiB`、整包 `genesis-goals.cbor.zst` 压缩 `≤ 1 MiB` / 解压 `≤ 16 MiB`）。
+
+### 四档预算与目标题量规划（搬运定分基准，不设 T0）
+
+主网 `500,000 QED` 总预算分配为：**T1 `50,000 QED` · T2 `75,000 QED` · T3 `125,000 QED` · T4 开放问题 `250,000 QED`**（不另设 T0；Devnet 社区与 Agent 仅搬运 **T1 / T2 / T3**，合计目标 **`1,500` 题 · `250,000 QED`**，剩余 **`250,000 QED`** 全额预留给 Mainnet 上线前人工设定的开放问题）：
+
+| 档位 | 总预算（占比） | 目标题量 | 参考均价 | 建议单题区间 | 搬运权限、选题导向与典型示例 |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **T1 · 基础核心引理与武器** | **`50,000 QED`**（10%） | **`1,000` 题** | **`50 QED`** | `25 ~ 100 QED` | **Devnet 开放搬运**｜Mathlib `v4.36.0` 缺失的高频通用引理与工具定理（如显式切比雪夫/Nagura/Mertens 界、大筛法、Erdős–Szekeres、Sperner、Chernoff、Lovász 局部引理等） |
+| **T2 · 重要经典与专题定理** | **`75,000 QED`**（15%） | **`400` 题** | **`187.5 QED`** | `100 ~ 400 QED` | **Devnet 开放搬运**｜领域内关键经典定理、重要结构性命题与中型专题武器（如 Vizing、Brooks、Borsuk–Ulam、纳什均衡、Pólya–Vinogradov、Kővári–Sós–Turán、Roth 3-AP、黄皓敏感度定理等） |
+| **T3 · 前沿重要结果与重大定理** | **`125,000 QED`**（25%） | **`100` 题** | **`1,250 QED`** | `800 ~ 3,000 QED` | **Devnet 开放搬运**｜前沿突破性成果、旗舰大定理与重大前沿问题（如 **GRH**、**ERH**、**abc 猜想**、PFR / Marton 猜想 (2023)、指数 Ramsey 改进 (2023)、素数定理 $\psi$/$\pi$、Green–Tao、Maynard–Tao、Helfgott 弱哥德巴赫、Cap Set 等） |
+| **T4 · 顶级开放问题（人工锁定）** | **`250,000 QED`**（50%） | **人工精定** | `10,000+ QED` | `≥ 5,000 QED` | **Devnet 期禁止社区/Agent 自动搬运**｜留待 Mainnet 上线前人工精挑、审定与最终标价的顶级开放问题与世纪丰碑 |
+
+### 协议放款档位锚点与搬运约束
+
+- **协议结算门槛**（主网创世 `earned_bond_floor = 25 QED`）：
+  - `25 ~ 9,999 QED`（中档 `TIER_MEDIUM`）：经中档缓冲期自动放款、免外审人数门禁，覆盖全部 **T1 / T2 / T3** 搬运题（任意一道 T1 解出即可覆盖 `25 QED` 节点质押底仓）；
+  - `≥ 10,000 QED`（旗舰档 `TIER_FLAGSHIP`）：触发长延迟窗口与 `≥ 5` 外部复审节点门禁，仅授予 **T4** 人工锁定的顶级丰碑。
+- **Agent 搬运铁律**：
+  1. 社区与 Agent **只搬运 `T1 / T2 / T3`**，不设 T0，亦不新增或修改 `T4`；
+  2. 单题赏金按上表参考区间定「参考分值」，严禁虚高标价抢占配额；Mainnet 创世冻结前会按各档实际收录题量做一次全盘人工复核与预算归一化；
+  3. 严禁搬运无数学复用价值的粗暴大计算 / 暴力枚举题；
+  4. 新增题目后必须运行 `python3 scripts/audit_goals.py --manifest manifest.toml --static-only`（有 Linux/WSL2 环境时再跑完整 `--check-trivial`）。
+
+---
+
+## 当前仓库已收录快照（92 题 · `210,000 QED` · 早期种子版）
+
+> 注：当前 `manifest.toml` 中的早期 92 道种子题仍保留旧目录结构（含 Devnet 初期留存的 6 道 `t0-onboarding` 联调题），待 Mainnet 冻结前将统一移除 T0、按 `T1 / T2 / T3 / T4` 新规重新归类（如 GRH、ERH、abc 猜想等统一归入 **T3**，顶级旗舰丰碑人工锁定为 **T4**）并完成全盘预算归一化。
+
+| 现有目录 / 对应规划档 | 目录 | 现收题数与赏金 | 当前单题区间 | 定位与代表题目 |
+| :--- | :--- | :---: | :---: | :--- |
+| **现目录 `t0`（主网前移除）** | `goals/t0-onboarding/` | **6**（`100 QED`） | `10 ~ 20 QED` | Devnet 初期留存的轻量联调热身题，用于跑通 `sync-catalog → shake → check --local → goal-commit → submit-proof` |
+| **现目录 `t1` · 基础武器库** | `goals/t1-analytic-nt/`<br>`goals/t1-combinatorics/`<br>`goals/t1-analysis-algebra/` | **44**（`19,900 QED`） | `250 ~ 800 QED` | **Mathlib `v4.36.0` 缺失的高复用经典武器**：显式切比雪夫 / Rosser–Schoenfeld / Mertens / Nagura 素数界、Pólya–Vinogradov、大筛法、Erdős–Moser (#1)、Lindström Sidon (#30)、Sylvester–Schur、Lebesgue–Nagell、Erdős–Szekeres、LYM、Sperner、EKR、Dilworth、Ramsey 上下界、Schur、向日葵引理 (#20)、Bollobás 双族定理、Dirac、Vizing、Brooks、Helly、Sylvester–Gallai、Robbins 斯特林界、Euler–Maclaurin、Hilbert、Chernoff、Lovász 局部引理、Hardy、Carleman、Wirtinger、Khintchine、Borsuk–Ulam、纳什均衡 |
+| **现目录 `t2` · 经典大定理与前沿移植** | `goals/t2-flagship-theorems/` | **25**（`50,000 QED`） | `1,000 ~ 5,500 QED` | Mathlib `v4.36.0` 尚未形式化的里程碑定理与前沿移植目标：**RH**、**GRH**、**ERH (`NumberField.dedekindZeta`)**、素数定理 $\psi$/$\pi$、de la Vallée Poussin 无零点区域、Mertens 第二定理、Brun 常数收敛、Legendre 三平方和、Mihăilescu（Catalan 猜想）、Apéry $\zeta(3)$ 无理性、Lindemann $\pi$ 超越性、陈景润定理、Helfgott 弱哥德巴赫、Green–Tao、Maynard–Tao $H \le 246$、Van der Waerden、Kővári–Sós–Turán、Roth 3-AP、黄皓敏感度猜想、Cap Set、陶哲轩 Erdős 偏差问题、Perron–Frobenius、Weyl 均匀分布、Brouwer 不动点 |
+| **现目录 `t3`（未来拆入 T3 / T4）** | `goals/t3-open-conjectures/` | **17**（`140,000 QED`） | `4,000 ~ 20,000 QED` | 公开猜想与现代前沿成果（如 **abc 猜想**、**PFR / Marton 猜想 (2023)**、**指数 Ramsey 改进 (2023)**、强哥德巴赫、孪生素数、Legendre、Collatz、Beal、Artin、Landau $n^2+1$、Polignac、Brocard、Sophie Germain、$e+\pi$ 无理性、Erdős–Straus、奇完全数、Erdős #1） |
 
 ---
 
