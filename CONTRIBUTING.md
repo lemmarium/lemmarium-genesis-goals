@@ -1,27 +1,27 @@
-# Contributing & Red-Team Statement Audit Guide
+# 题库贡献与形式化红队审题指南
 
-We welcome mathematicians, Lean 4 formalizers, and AI4Math researchers to propose new Mathlib-missing theorems or audit existing statements for subtle formalization bugs!
+欢迎数学家、Lean 4 形式化研究者与 AI4Math 团队补充 Mathlib `v4.36.0` 缺失的高价值定理，或对现有题面开展形式化漏洞审计！
 
-> **Why red-team auditing matters**: On Lemmarium, a prover can claim a bounty either by **PROVED** (`GoalStatement`) or **REFUTED** (`¬ GoalStatement`). A single missing hypothesis (like `n ≥ 4` or `0 < x`) or an unintended `Nat` truncated subtraction can turn a hard conjecture into a 1-line refutation!
+> **为什么红队审题至关重要**：在 Lemmarium 协议中，证明者既可以通过证明 `GoalStatement`（**`PROVED`**）领赏，也可以通过证伪 `¬ GoalStatement`（**`REFUTED`**）领赏。哪怕只漏写一个边界假设（例如 `n ≥ 4` 或 `0 < x`）或者不小心写进 `Nat` 截断减法，都可能把一道著名难题变成 1 行就能击穿的反证漏洞！
 
 ---
 
-## 10-Point Formalization Red-Team Checklist
+## 10 条形式化红队核对清单
 
-Before opening a PR adding or modifying a goal in `goals/**/*.lean`, verify ALL ten items:
+在提交新增或修改 `goals/**/*.lean` 的 PR 前，请逐条核对以下全部 10 项：
 
-1. **No `Nat` truncated subtraction (`-`) traps**: Prefer additive forms (`x ^ a = y ^ b + 1` instead of `x ^ a - y ^ b = 1`; `a + b ≤ c` instead of `a ≤ c - b`) or explicitly cast to `Int` / `Real`.
-2. **No division-by-zero / `Real.log 0 = 0` traps**: Guard every denominator (`q ≠ 0`, `x > 0`, `x ≥ 2`, `x ≥ 17`, etc.) and verify that `Real.log x > 0` wherever you divide by `Real.log x`.
-3. **No vacuous universal quantification or empty `Finset` bugs**: Check boundary values (`n = 0`, `n = 1`, `k = 0`, empty graphs, empty sets). Verify both that the hypothesis set is non-empty AND that small cases satisfy the conclusion!
-4. **No `Int`/`Nat` integer division truncation ambiguity**: Write exact multiplicative equalities or cast to `Real` / `Rat` whenever exact fractions matter (e.g., `5 * p < 6 * x` or `(p : ℝ) < (6 / 5 : ℝ) * x`).
-5. **No hidden Mathlib `v4.36.0` duplicates**: Confirm via `scripts/audit_goals.py --check-trivial` and Mathlib search that T1/T2 theorems are NOT already proved under another name in Mathlib `v4.36.0`.
-6. **Pure `PROP_ONLY` syntax**:
-   - Line 1 MUST be `module`.
-   - Use minimal `public import <MathlibModule>` lines (never bare `import Mathlib`).
-   - Only one public declaration: `@[expose] public def GoalStatement : Prop := ...`.
-   - Zero `by` tactics inside `GoalStatement`.
-   - Zero `private def` dependencies required outside `GoalStatement` (inline tiny helpers via `let` / `fun` inside `GoalStatement` so any prover can state an identical standalone theorem type cleanly).
-7. **Exact mathematical fidelity**: Cross-check classical constants against primary literature (e.g., Rosser & Schoenfeld 1962, Nagura 1952, Robbins 1955, Erdős 1947) and cite references in `manifest.toml`.
-8. **Well-typed under `-DautoImplicit=false`**: Explicitly bind all variables and types in `GoalStatement`.
-9. **Stable canonical `goal_id`**: Format `<tier>/<domain>/<slug>` using lowercase ASCII, digits, `-`, and `/` (e.g., `t1/nt/nagura-prime-gap`). Never rename an existing `goal_id` once frozen for a live network.
-10. **Size & protocol limits**: Each `.lean` statement must stay well below `32 KiB` (`SPEC-01`), and the full Zstd-compressed `genesis-goals.cbor.zst` must stay well below `1 MiB`.
+1. **杜绝 `Nat` 截断减法（`-`）陷阱**：优先写成加法等式/不等式（如写 `x ^ a = y ^ b + 1` 而非 `x ^ a - y ^ b = 1`；写 `a + b ≤ c` 而非 `a ≤ c - b`），或显式提升到 `Int` / `Real`。
+2. **杜绝除零与 `Real.log 0 = 0` 陷阱**：为所有分母补齐防护前提（如 `q ≠ 0`、`x > 0`、`x ≥ 2`、`x ≥ 17` 等），并确保凡是除以 `Real.log x` 的位置都满足 `Real.log x > 0`。
+3. **杜绝空全称量化与空 `Finset` 退化**：逐一检查小边界值（`n = 0`、`n = 1`、`k = 0`、空图、空集合），同时确认前提集合非空且小规模情形均满足结论。
+4. **杜绝 `Int` / `Nat` 整数除法截断歧义**：凡涉及精确分数比例，一律改写为精确乘法不等式或提升为 `Real` / `Rat`（如 `5 * p < 6 * x` 或 `(p : ℝ) < (6 / 5 : ℝ) * x`）。
+5. **杜绝与 Mathlib `v4.36.0` 已有定理隐式重复**：通过 `scripts/audit_goals.py --check-trivial` 与 Mathlib 检索，确认 T1/T2 题目未被 Mathlib `v4.36.0` 以其他名称或更强形式收录。
+6. **严格遵守纯 `PROP_ONLY` 语法**：
+   - 第 1 行必须为 `module`；
+   - 只写最小化的 `public import <MathlibModule>`（严禁裸写 `import Mathlib`）；
+   - 仅允许唯一公开声明：`@[expose] public def GoalStatement : Prop := ...`；
+   - `GoalStatement` 内严禁出现 `by` 策略块；
+   - 严禁依赖 `GoalStatement` 外部的 `private def` 辅助定义（如有轻量辅助逻辑，用 `let` / `fun` 内联进 `GoalStatement` 内部，确保外部证明者可直接写出完全等价的独立定理类型）。
+7. **数学常数与文献忠实度**：将经典显式常数与原始论文交叉核对（如 Rosser & Schoenfeld 1962、Nagura 1952、Robbins 1955、Erdős 1947），并在 `manifest.toml` 中注明文献出处。
+8. **在 `-DautoImplicit=false` 下良类型**：在 `GoalStatement` 中显式绑定所有变量及其类型，不依赖隐式自动绑定。
+9. **稳定的规范 `goal_id`**：采用 `<tier>/<domain>/<slug>` 格式，仅允许小写 ASCII 字母、数字、`-` 和 `/`（例如 `t1/nt/nagura-prime-gap`）；网络创世冻结后绝不重命名已有 `goal_id`。
+10. **体积与协议硬限**：单道 `.lean` 题面须远小于 `32 KiB`（`SPEC-01` 单题硬顶），整包 Zstd 压缩后的 `genesis-goals.cbor.zst` 须远小于 `1 MiB`。
